@@ -15,8 +15,8 @@ import Profile from "./components/Profile";
 import Layout from "./components/Layout";
 import { AuthProvider } from "./contexts/AuthContext";
 import { ThemeProvider } from "./contexts/ThemeContext";
+import { CombinedProvider } from "./contexts/EmployeeContext";
 import LoadingSpinner from "./components/LoadingSpinner";
-import "./App.css";
 
 const App: React.FC = () => {
   const [user, setUser] = useState<User | null>(null);
@@ -36,53 +36,59 @@ const App: React.FC = () => {
   }
 
   return (
-    <ThemeProvider>
-      <AuthProvider>
-        <Router>
-          <div className="App">
-            <Routes>
-              <Route
-                path="/login"
-                element={user ? <Navigate to="/dashboard" /> : <Login />}
-              />
-              <Route
-                path="/"
-                element={
-                  user ? <Navigate to="/dashboard" /> : <Navigate to="/login" />
-                }
-              />
-              <Route
-                path="/*"
-                element={
-                  user ? (
-                    <Layout>
-                      <Routes>
-                        <Route path="/dashboard" element={<Dashboard />} />
-                        <Route
-                          path="/employees"
-                          element={<EmployeeDirectory />}
-                        />
-                        <Route
-                          path="/leave-requests"
-                          element={<LeaveRequests />}
-                        />
-                        <Route path="/profile" element={<Profile />} />
-                        <Route
-                          path="*"
-                          element={<Navigate to="/dashboard" />}
-                        />
-                      </Routes>
-                    </Layout>
-                  ) : (
-                    <Navigate to="/login" />
-                  )
-                }
-              />
-            </Routes>
-          </div>
-        </Router>
-      </AuthProvider>
-    </ThemeProvider>
+    <CombinedProvider>
+      <ThemeProvider>
+        <AuthProvider>
+          <Router>
+            <div className="App">
+              <Routes>
+                <Route
+                  path="/login"
+                  element={user ? <Navigate to="/dashboard" /> : <Login />}
+                />
+                <Route
+                  path="/"
+                  element={
+                    user ? (
+                      <Navigate to="/dashboard" />
+                    ) : (
+                      <Navigate to="/login" />
+                    )
+                  }
+                />
+                <Route
+                  path="/*"
+                  element={
+                    user ? (
+                      <Layout>
+                        <Routes>
+                          <Route path="/dashboard" element={<Dashboard />} />
+                          <Route
+                            path="/employees"
+                            element={<EmployeeDirectory />}
+                          />
+                          <Route
+                            path="/leave-requests"
+                            element={<LeaveRequests />}
+                          />
+                          <Route path="/profile" element={<Profile />} />
+                          <Route
+                            path="*"
+                            element={<Navigate to="/dashboard" />}
+                          />
+                        </Routes>
+                      </Layout>
+                    ) : (
+                      <Navigate to="/login" />
+                    )
+                  }
+                />
+              </Routes>
+            </div>
+          </Router>
+        </AuthProvider>
+      </ThemeProvider>
+    </CombinedProvider>
   );
 };
 

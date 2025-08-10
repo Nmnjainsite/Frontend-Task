@@ -11,13 +11,14 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
   const { isDark } = useTheme();
 
   return (
-    <div className={`flex h-screen ${isDark ? "bg-gray-900" : "bg-gray-100"}`}>
+    <div className={`min-h-screen ${isDark ? "bg-gray-900" : "bg-gray-50"}`}>
       <Sidebar />
 
-      <div className="flex-1 flex flex-col overflow-hidden">
+      <div className="lg:ml-64 flex flex-col min-h-screen">
         <Header />
-        <main className="flex-1 overflow-x-hidden overflow-y-auto">
-          <div className="container mx-auto px-6 py-8">{children}</div>
+
+        <main className="flex-1 p-6">
+          <div className="w-full">{children}</div>
         </main>
       </div>
     </div>
